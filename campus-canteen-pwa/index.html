@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b4d">
+<title>Campus Canteen</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Campus Canteen</h1><button id="installBtn" hidden>Install app</button></header>
+<nav>
+  <button data-view="menuView" class="active">Menu</button>
+  <button data-view="ordersView">My orders</button>
+</nav>
+<main>
+  <section id="menuView">
+    <input id="search" type="search" placeholder="Search food" aria-label="Search food">
+    <div id="filters" class="chips"></div>
+    <div id="menu" class="grid"></div>
+    <div class="panel">
+      <h2>Your cart <small id="count"></small></h2>
+      <div id="cart"></div>
+      <div id="bill"></div>
+    </div>
+    <form id="checkout" class="panel">
+      <h2>Checkout</h2>
+      <label>Name<input name="name" required maxlength="40"></label>
+      <label>Roll number / staff ID<input name="roll" required maxlength="20"></label>
+      <label>Phone<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" title="10-digit mobile number"></label>
+      <label>Order type<select name="type"><option>Dine-in</option><option>Takeaway</option></select></label>
+      <label>Pickup time<select name="pickup"><option>As soon as possible</option><option>Short break</option><option>Lunch break</option><option>After classes</option></select></label>
+      <label>Payment method<select name="payment"><option>Cash at counter</option><option>UPI at counter</option><option>Card at counter</option></select></label>
+      <label>Note for the kitchen<textarea name="note" maxlength="120" placeholder="Less spicy, no sugar"></textarea></label>
+      <button id="orderBtn" class="primary">Place order</button>
+    </form>
+  </section>
+  <section id="ordersView" hidden><div id="orders"></div></section>
+</main>
+<dialog id="receipt"><div id="receiptBody"></div>
+  <div class="actions"><button id="printBtn">Print receipt</button><button id="closeBtn" class="primary">Done</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

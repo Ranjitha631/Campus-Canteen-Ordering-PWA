@@ -1,0 +1,13 @@
+{
+  "name": "Campus Canteen Ordering",
+  "short_name": "Canteen",
+  "description": "Order campus canteen food ahead of time.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#176b4d",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
